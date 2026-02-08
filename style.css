@@ -969,6 +969,92 @@ ul { list-style: none; }
     color: #16a34a;
 }
 
+/* --- FORMULAIRE RAPIDE POPUP --- */
+.popup-card-form {
+    max-width: 500px;
+    padding: 32px 28px 28px;
+}
+
+.form-popup-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.form-popup-badge {
+    display: inline-block;
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    border: 1px solid #fecaca;
+}
+
+.form-popup-header h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+}
+
+.form-popup-header p {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.popup-form .form-group label {
+    color: #374151;
+}
+
+.popup-form .form-group input,
+.popup-form .form-group select {
+    background: #f8fafc;
+    color: #1a1a2e;
+    border: 2px solid #e5e7eb;
+}
+
+.popup-form .form-group input::placeholder {
+    color: #9ca3af;
+}
+
+.popup-form .form-group input:focus,
+.popup-form .form-group select:focus {
+    border-color: #dc2626;
+    background: #fff;
+}
+
+.popup-form .form-group select option {
+    background: #fff;
+    color: #1a1a2e;
+}
+
+.popup-form .radio-label {
+    border-color: #e5e7eb;
+    color: #374151;
+}
+
+.popup-form .radio-label:hover {
+    border-color: #dc2626;
+}
+
+.popup-form .radio-label input[type="radio"]:checked + span {
+    color: #dc2626;
+}
+
+.form-popup-phone {
+    text-align: center;
+    margin-top: 16px;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.form-popup-phone a {
+    color: #dc2626;
+}
+
 /* ===========================
    RESPONSIVE
    =========================== */

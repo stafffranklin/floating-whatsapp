@@ -1,37 +1,306 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Floating WhatsApp Button Demo</title>
-    <script type="text/javascript" src="jquery-3.3.1.min.js"></script>
-    <link rel="stylesheet" href="floating-wpp.css">
-    <script type="text/javascript" src="floating-wpp.js"></script>
-    <style>
-        body {
-            font-family: Arial, Helvetica, sans-serif
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BesoinUrgent.com - Drains Urgence Edmonton | 24/7</title>
+    <meta name="description" content="Service d'urgence drains et plomberie à Edmonton. Intervention en moins de 60 minutes. Disponible 24/7. Prix fixe annoncé avant intervention.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div id="myButton"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <span class="logo-besoin">Besoin</span><span class="logo-urgent">Urgent</span><span class="logo-dot">.com</span>
+            </div>
+            <div class="header-tagline">Drains Urgence Edmonton</div>
+            <a href="tel:780-XXX-XXXX" class="btn btn-header-call">APPELEZ MAINTENANT</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="badge-urgence">&#x1F6A8; URGENCE 24/7</div>
+                    <h1>Toilette Bouch&eacute;e?<br>Drain qui D&eacute;borde?</h1>
+                    <p class="hero-guarantee">Intervention en moins de 60 minutes garantie ou <strong>50% de rabais</strong></p>
+                    <ul class="hero-checklist">
+                        <li>Disponible 24/7 - M&ecirc;me les jours f&eacute;ri&eacute;s</li>
+                        <li>Prix fixe annonc&eacute; avant intervention</li>
+                        <li>500+ drains d&eacute;bouch&eacute;s en 2025</li>
+                        <li>Garantie 100% satisfaction</li>
+                    </ul>
+                    <a href="tel:780-XXX-XXXX" class="btn btn-cta-large">780-XXX-XXXX</a>
+                </div>
+                <div class="hero-form-wrapper">
+                    <h3>Formulaire Rapide</h3>
+                    <p class="form-response-time">Temps de r&eacute;ponse moyen: <strong>12 minutes</strong></p>
+                    <form class="quick-form" id="heroForm">
+                        <input type="text" placeholder="Votre nom" required>
+                        <input type="tel" placeholder="780-XXX-XXXX" required>
+                        <select required>
+                            <option value="">Type de probl&egrave;me</option>
+                            <option>Toilette bouch&eacute;e</option>
+                            <option>&Eacute;vier bloqu&eacute;</option>
+                            <option>Douche bloqu&eacute;e</option>
+                            <option>Drain principal</option>
+                            <option>Autre urgence</option>
+                        </select>
+                        <button type="submit" class="btn btn-form-submit">ENVOYER - On vous rappelle!</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgence Banner -->
+    <section class="urgence-banner">
+        <div class="container">
+            <div class="urgence-grid">
+                <div class="urgence-left">
+                    <h2>&#x1F6A8; URGENCE MAINTENANT?</h2>
+                    <ul class="urgence-list">
+                        <li>Eau qui d&eacute;borde de la toilette</li>
+                        <li>&Eacute;vier de cuisine compl&egrave;tement bloqu&eacute;</li>
+                        <li>Douche qui ne draine plus</li>
+                        <li>Odeurs de refoulement</li>
+                    </ul>
+                </div>
+                <div class="urgence-right">
+                    <p class="urgence-warning">N'ATTENDEZ PAS!</p>
+                    <p class="urgence-subtext">&Ccedil;a empire chaque minute</p>
+                    <a href="tel:780-XXX-XXXX" class="btn btn-urgence-call">APPELER MAINTENANT</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">On R&eacute;sout Ces Urgences:</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#x1F6BD;</div>
+                    <h3>Toilette Bouch&eacute;e</h3>
+                    <p>D&eacute;bordement, ne flush pas, eau monte</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#x1F6BF;</div>
+                    <h3>Douche Bloqu&eacute;e</h3>
+                    <p>Eau stagnante, drainage lent, odeurs</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#x1F527;</div>
+                    <h3>&Eacute;vier Cuisine</h3>
+                    <p>Compl&egrave;tement bloqu&eacute;, eau qui remonte</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#x1F4A7;</div>
+                    <h3>Drain Principal</h3>
+                    <p>Refoulement multiple, urgence extr&ecirc;me</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#x1F6C1;</div>
+                    <h3>Bain Bouch&eacute;</h3>
+                    <p>Ne se vide pas, eau sale qui monte</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#x26A0;&#xFE0F;</div>
+                    <h3>Urgence 24/7</h3>
+                    <p>Peu importe l'heure, on intervient</p>
+                </div>
+            </div>
+            <div class="guarantee-banner">
+                <h3>GARANTIE: Intervention en moins de 60 minutes</h3>
+                <p>Ou vous obtenez <strong>50% DE RABAIS</strong> sur le service</p>
+                <p class="guarantee-sub">C'est notre engagement. Pas de blabla. R&eacute;sultats garantis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="prix">
+        <div class="container">
+            <h2 class="section-title">Prix Fixe. Pas de Surprise.</h2>
+            <p class="section-subtitle">Prix annonc&eacute; au t&eacute;l&eacute;phone AVANT qu'on vienne</p>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div class="price-label">STANDARD</div>
+                    <div class="price-amount">199<span>$</span></div>
+                    <div class="price-period">Lun-Ven 8h-18h</div>
+                    <ul class="price-features">
+                        <li>1 drain simple</li>
+                        <li>Garantie 30 jours</li>
+                        <li>&Eacute;quipement pro</li>
+                    </ul>
+                    <a href="tel:780-XXX-XXXX" class="btn btn-price">APPELER</a>
+                </div>
+                <div class="price-card price-card-popular">
+                    <div class="popular-badge">PLUS POPULAIRE</div>
+                    <div class="price-label">URGENCE 24/7</div>
+                    <div class="price-amount">249<span>$</span></div>
+                    <div class="price-period">Soirs, Nuits, Weekends</div>
+                    <ul class="price-features">
+                        <li>Intervention imm&eacute;diate</li>
+                        <li>Garantie 30 jours</li>
+                        <li>Disponible 24/7</li>
+                    </ul>
+                    <a href="tel:780-XXX-XXXX" class="btn btn-price-popular">APPELER</a>
+                </div>
+                <div class="price-card">
+                    <div class="price-label">JOURS F&Eacute;RI&Eacute;S</div>
+                    <div class="price-amount">299<span>$</span></div>
+                    <div class="price-period">No&euml;l, Nouvel An, etc.</div>
+                    <ul class="price-features">
+                        <li>M&ecirc;me les f&eacute;ri&eacute;s</li>
+                        <li>Garantie 30 jours</li>
+                        <li>Priorit&eacute; absolue</li>
+                    </ul>
+                    <a href="tel:780-XXX-XXXX" class="btn btn-price">APPELER</a>
+                </div>
+            </div>
+            <p class="pricing-note">* Drain principal ou cas complexe: devis gratuit avant intervention</p>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="avis">
+        <div class="container">
+            <h2 class="section-title">Ce Que Disent Nos Clients</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">"Toilette d&eacute;bordait &agrave; 23h un dimanche. Ils sont arriv&eacute;s en 35 minutes! Probl&egrave;me r&eacute;gl&eacute; en 20 minutes. Prix exactement ce qu'ils ont dit au t&eacute;l&eacute;phone."</p>
+                    <div class="testimonial-author">
+                        <strong>Marie L.</strong>
+                        <span>Bonnie Doon, Edmonton</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">"Drain de cuisine compl&egrave;tement bloqu&eacute; avant No&euml;l. Service rapide, professionnel, prix raisonnable. Je recommande &agrave; 100%!"</p>
+                    <div class="testimonial-author">
+                        <strong>Jean-Fran&ccedil;ois P.</strong>
+                        <span>Strathcona, Edmonton</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">"Meilleur service &agrave; Edmonton. Pas de bullshit, arrivent vite, font le job, prix clair. Sauv&eacute; ma soir&eacute;e!"</p>
+                    <div class="testimonial-author">
+                        <strong>Sarah M.</strong>
+                        <span>Westmount, Edmonton</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section" id="contact">
+        <div class="container">
+            <div class="contact-form-wrapper">
+                <h2>Demande d'Intervention Urgente</h2>
+                <p class="contact-subtitle">On vous rappelle en moins de 15 minutes</p>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="fullName">Nom Complet *</label>
+                        <input type="text" id="fullName" placeholder="Jean Tremblay" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">T&eacute;l&eacute;phone *</label>
+                        <input type="tel" id="phone" placeholder="780-XXX-XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="problem">Probl&egrave;me *</label>
+                        <select id="problem" required>
+                            <option value="">S&eacute;lectionnez...</option>
+                            <option value="toilette">&#x1F6BD; Toilette bouch&eacute;e</option>
+                            <option value="evier">&Eacute;vier bloqu&eacute;</option>
+                            <option value="douche">Douche bloqu&eacute;e</option>
+                            <option value="drain">Drain principal</option>
+                            <option value="bain">Bain bouch&eacute;</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>C'est urgent? *</label>
+                        <div class="radio-group">
+                            <label class="radio-label radio-urgent">
+                                <input type="radio" name="urgency" value="oui" required>
+                                <span>OUI - &Ccedil;a d&eacute;borde!</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="urgency" value="non">
+                                <span>Non - Peut attendre 24h</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-contact-submit">ENVOYER - On vous rappelle!</button>
+                </form>
+                <p class="contact-phone">Ou appelez directement: <a href="tel:780-XXX-XXXX"><strong>780-XXX-XXXX</strong></a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Pourquoi BesoinUrgent?</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">&#x26A1;</div>
+                    <h3>Rapidit&eacute;</h3>
+                    <p>Moyenne 35 min d'intervention</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#x1F3C6;</div>
+                    <h3>Garantie</h3>
+                    <p>100% satisfaction ou rembours&eacute;</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#x1F4AA;</div>
+                    <h3>Expertise</h3>
+                    <p>500+ drains en 2025</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#x1F4B0;</div>
+                    <h3>Prix Fixe</h3>
+                    <p>Annonc&eacute; AVANT de venir</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Besoin Urgent? On Arrive!</h2>
+            <a href="tel:780-XXX-XXXX" class="btn btn-final-cta">780-XXX-XXXX</a>
+            <p>Disponible 24/7 - Edmonton et r&eacute;gion</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 BesoinUrgent.com - Drains Urgence Edmonton</p>
+            <p class="footer-sub">Service professionnel &middot; Prix transparent &middot; Intervention rapide</p>
+        </div>
+    </footer>
+
+    <!-- Floating Call Button (Mobile) -->
+    <a href="tel:780-XXX-XXXX" class="floating-call-btn" aria-label="Appeler maintenant">
+        <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </a>
+
 </body>
-
-<script type="text/javascript">
-    $(function () {
-        $('#myButton').floatingWhatsApp({
-            phone: '5491133359850',
-            popupMessage: 'Hello, how can we help you?',
-            message: "I'd like to order a pizza",
-            showPopup: true,
-            showOnIE: false,
-            headerTitle: 'Welcome!',
-            headerColor: 'crimson',
-            backgroundColor: 'crimson',
-            buttonImage: '<img src="burger.svg" />'
-        });
-    });
-</script>
-
 </html>

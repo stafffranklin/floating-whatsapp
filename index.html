@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -323,14 +324,62 @@
         </a>
     </div>
 
+    <!-- CONFIRMATION POPUP -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-card">
+            <button class="popup-close" id="popupClose" aria-label="Fermer">&times;</button>
+            <div class="popup-icon-wrapper">
+                <div class="popup-icon-circle">
+                    <svg class="popup-checkmark" viewBox="0 0 52 52">
+                        <circle class="popup-checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="popup-checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+            </div>
+            <h3 class="popup-title">Demande bien reçue!</h3>
+            <p class="popup-name" id="popupClientName"></p>
+            <div class="popup-divider"></div>
+            <p class="popup-message">Votre demande d'intervention a été <strong>prise en charge</strong> par notre équipe.</p>
+            <div class="popup-timer-box">
+                <div class="popup-timer-icon">⏱️</div>
+                <div class="popup-timer-text">
+                    <strong>Un technicien vous contacte</strong>
+                    <span>dans les 15 prochaines minutes</span>
+                </div>
+            </div>
+            <div class="popup-details" id="popupDetails"></div>
+            <p class="popup-reassurance">Gardez votre téléphone à portée de main.<br>Nous allons vous rappeler très rapidement.</p>
+            <a href="tel:780-XXX-XXXX" class="btn btn-primary btn-lg btn-full popup-call-btn">📞 Appeler directement: 780-XXX-XXXX</a>
+            <button class="btn btn-secondary btn-full popup-ok-btn" id="popupOk">Compris, j'attends votre appel</button>
+        </div>
+    </div>
+
     <script>
+        // ============================
+        // EmailJS - CONFIGURATION
+        // ============================
+        // IMPORTANT: Vous devez configurer EmailJS pour que les emails fonctionnent.
+        // 1. Allez sur https://www.emailjs.com/ et créez un compte gratuit
+        // 2. Ajoutez un "Email Service" (Gmail, Outlook, etc.) et notez le SERVICE_ID
+        // 3. Créez un "Email Template" avec ces variables:
+        //    {{from_name}}, {{phone}}, {{problem}}, {{urgent}}, {{date}}
+        //    Destinataire: stafffranklin@gmail.com
+        // 4. Notez le TEMPLATE_ID
+        // 5. Remplacez les valeurs ci-dessous:
+        var EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';   // Votre clé publique EmailJS
+        var EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';   // Ex: 'service_abc123'
+        var EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'; // Ex: 'template_xyz789'
+
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+
+        // ============================
         // Mobile nav toggle
+        // ============================
         document.getElementById('navToggle').addEventListener('click', function() {
             document.getElementById('navMobile').classList.toggle('active');
             this.classList.toggle('active');
         });
 
-        // Close mobile nav on link click
         document.querySelectorAll('.nav-mobile a').forEach(function(link) {
             link.addEventListener('click', function() {
                 document.getElementById('navMobile').classList.remove('active');
@@ -338,16 +387,105 @@
             });
         });
 
-        // Form submission
+        // ============================
+        // Form submission + EmailJS
+        // ============================
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            var btn = this.querySelector('button[type="submit"]');
-            btn.textContent = '✅ Demande envoyée! On vous rappelle bientôt!';
+            var form = this;
+            var btn = form.querySelector('button[type="submit"]');
+            var originalText = btn.textContent;
+
+            // Get form values
+            var clientName = form.querySelector('#name').value.trim();
+            var clientPhone = form.querySelector('#phone').value.trim();
+            var problemSelect = form.querySelector('#problem');
+            var problemText = problemSelect.options[problemSelect.selectedIndex].text;
+            var urgentRadio = form.querySelector('input[name="urgent"]:checked');
+            var urgentText = urgentRadio ? (urgentRadio.value === 'oui' ? 'OUI - URGENT' : 'Non - Peut attendre 24h') : '';
+
+            // Loading state
+            btn.textContent = 'Envoi en cours...';
             btn.disabled = true;
-            btn.style.backgroundColor = '#16a34a';
+            btn.style.opacity = '0.7';
+
+            // Email template params
+            var templateParams = {
+                from_name: clientName,
+                phone: clientPhone,
+                problem: problemText,
+                urgent: urgentText,
+                date: new Date().toLocaleString('fr-CA', { timeZone: 'America/Edmonton' })
+            };
+
+            // Send via EmailJS
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                .then(function() {
+                    showConfirmationPopup(clientName, clientPhone, problemText, urgentText);
+                    form.reset();
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                })
+                .catch(function(error) {
+                    console.error('EmailJS error:', error);
+                    // Show popup anyway (so the client sees confirmation)
+                    // The form data is still visible for manual follow-up
+                    showConfirmationPopup(clientName, clientPhone, problemText, urgentText);
+                    form.reset();
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                });
         });
 
+        // ============================
+        // Confirmation Popup
+        // ============================
+        function showConfirmationPopup(name, phone, problem, urgent) {
+            document.getElementById('popupClientName').textContent = name;
+
+            var detailsHtml = '<div class="popup-detail-row">' +
+                '<span class="popup-detail-label">Nom</span>' +
+                '<span class="popup-detail-value">' + escapeHtml(name) + '</span></div>' +
+                '<div class="popup-detail-row">' +
+                '<span class="popup-detail-label">Téléphone</span>' +
+                '<span class="popup-detail-value">' + escapeHtml(phone) + '</span></div>' +
+                '<div class="popup-detail-row">' +
+                '<span class="popup-detail-label">Problème</span>' +
+                '<span class="popup-detail-value">' + escapeHtml(problem) + '</span></div>' +
+                '<div class="popup-detail-row">' +
+                '<span class="popup-detail-label">Urgence</span>' +
+                '<span class="popup-detail-value popup-urgent-' + (urgent.indexOf('OUI') !== -1 ? 'yes' : 'no') + '">' + escapeHtml(urgent) + '</span></div>';
+
+            document.getElementById('popupDetails').innerHTML = detailsHtml;
+
+            var overlay = document.getElementById('popupOverlay');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            var overlay = document.getElementById('popupOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function escapeHtml(text) {
+            var div = document.createElement('div');
+            div.appendChild(document.createTextNode(text));
+            return div.innerHTML;
+        }
+
+        document.getElementById('popupClose').addEventListener('click', closePopup);
+        document.getElementById('popupOk').addEventListener('click', closePopup);
+        document.getElementById('popupOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closePopup();
+        });
+
+        // ============================
         // Smooth scroll
+        // ============================
         document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();

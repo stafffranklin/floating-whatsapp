@@ -737,6 +737,238 @@ ul { list-style: none; }
     padding: 16px;
 }
 
+/* --- CONFIRMATION POPUP --- */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.popup-overlay.active {
+    display: flex;
+    opacity: 1;
+    animation: fadeInOverlay 0.3s ease forwards;
+}
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.popup-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px 32px 32px;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUpPopup 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes slideUpPopup {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.popup-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #9ca3af;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.popup-close:hover { color: #1a1a2e; }
+
+.popup-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.popup-icon-circle {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-checkmark {
+    width: 72px;
+    height: 72px;
+}
+
+.popup-checkmark-circle {
+    stroke: #16a34a;
+    stroke-width: 2;
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: checkmarkCircle 0.6s ease-in-out forwards;
+}
+
+.popup-checkmark-check {
+    stroke: #16a34a;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: checkmarkCheck 0.3s 0.5s ease-in-out forwards;
+}
+
+@keyframes checkmarkCircle {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes checkmarkCheck {
+    to { stroke-dashoffset: 0; }
+}
+
+.popup-title {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #16a34a;
+    margin-bottom: 4px;
+}
+
+.popup-name {
+    text-align: center;
+    font-size: 1.05rem;
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+.popup-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 0 -32px 20px;
+}
+
+.popup-message {
+    text-align: center;
+    font-size: 1rem;
+    color: #374151;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.popup-timer-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1px solid #a7f3d0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.popup-timer-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.popup-timer-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.popup-timer-text strong {
+    font-size: 1rem;
+    color: #065f46;
+}
+
+.popup-timer-text span {
+    font-size: 0.9rem;
+    color: #047857;
+}
+
+.popup-details {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e7eb;
+}
+
+.popup-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.popup-detail-row:last-child { border-bottom: none; }
+
+.popup-detail-label {
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.popup-detail-value {
+    font-size: 0.9rem;
+    color: #1a1a2e;
+    font-weight: 600;
+    text-align: right;
+}
+
+.popup-urgent-yes {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.popup-urgent-no {
+    color: #16a34a;
+}
+
+.popup-reassurance {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.popup-call-btn {
+    margin-bottom: 10px;
+}
+
+.popup-ok-btn {
+    border: 2px solid #e5e7eb;
+    color: #6b7280;
+    padding: 14px 28px;
+}
+
+.popup-ok-btn:hover {
+    border-color: #16a34a;
+    color: #16a34a;
+}
+
 /* ===========================
    RESPONSIVE
    =========================== */
